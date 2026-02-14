@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Valentine Proposal</title>
+    <style>
+        body {
+		  font-family: "Playwrite NZ Basic Guides", cursive;
+ 			font-weight: 400;
+  			font-style: normal;
+		
+            background: linear-gradient(to bottom, #ffcccc, #FF0000);
+            color: #9e1929;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            transition: background 10s ease;
+        }
+        h1, h2 {
+            color: #b91c1c;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: rgb(242, 182, 182);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgb(8, 8, 8);
+        }
+        .entrance {
+            padding: 40px;
+            border: 3px solid #d63384;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            animation: entrancePulse 2s infinite, fadeIn 1s ease-in;
+        }
+        @keyframes entrancePulse {
+            0% { box-shadow: 0 0 30px rgba(214, 51, 132, 0.6); }
+            50% { box-shadow: 0 0 50px rgba(214, 51, 132, 1); }
+            100% { box-shadow: 0 0 30px rgba(214, 51, 132, 0.6); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .game {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .game img {
+            width: 45vw; /* Responsive width based on viewport */
+            max-width: 150px; /* Cap for larger screens */
+            height: auto;
+            margin: 5px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+        .word-blanks {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .blank {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #d63384;
+            margin: 0 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            background: white;
+        }
+        .letters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .letter {
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            background: #ffcccc;
+            border: 2px solid #d63384;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background 3s;
+        }
+        .letter:hover {
+            background: #ffb3b3;
+        }
+        .letter.used {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        @media (max-width: 400px) {
+            .letter {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            .blank {
+                width: 25px;
+                height: 25px;
+                font-size: 16px;
+            }
+            .gif {
+                max-width: 250px; /* Smaller on tiny screens */
+            }
+        }
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            border: 2px solid #d63384;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.5s ease;
+        }
+        .spotlight {
+            box-shadow: 0 0 20px rgba(214, 51, 132, 0.8), 0 0 40px rgba(214, 51, 132, 0.5);
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 20px rgba(214, 51, 132, 0.8); }
+            50% { box-shadow: 0 0 30px rgba(214, 51, 132, 1); }
+            100% { box-shadow: 0 0 20px rgba(214, 51, 132, 0.8); }
+        }
+        button, select {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            background: #d63384;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #b91c1c;
+        }
+        .hidden {
+            display: none;
+        }
+        .result {
+            margin-top: 50px; /* Pushes it lower */
+            font-size: 18px;
+            text-align: center; /* Centers the text */
+        }
+        .celebration {
+            background: linear-gradient(to bottom, #ffd700, #ff69b4);
+        }
+        .gif {
+            width: 100%;
+            max-width: 300px;
+            margin: 10px auto;
+            display: block;
+            border-radius: 10px;
+        }
+        .popup {
+            animation: popUp 0.5s ease-out;
+        }
+        @keyframes popUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Entrance Section -->
+        <div id="entrance-section" class="entrance">
+            <h1>Happy Valentine's Day, bebi!</h1>
+            <button id="proceed-btn">Click here bebiiii!!</button>
+        </div>
+        
+        <!-- Game Section -->
+        <div id="game-section" class="hidden">
+            <p>Quick game, bebi!</p>
+            <h2>4 Pics 1 Word</h2>
+            <div class="game">
+                <img src="img\Heart.jpg" alt="Heart"> 
+                <img src="img\couple.jpg" alt="Couple"> 
+                <img src="img\roses.jpg" alt="Roses"> 
+                <img src="img\kiss.jpg" alt="Kiss"> 
+            </div>
+            <div class="word-blanks" id="blanks">
+                <div class="blank"></div>
+                <div class="blank"></div>
+                <div class="blank"></div>
+                <div class="blank"></div>
+            </div>
+            <div class="letters" id="letters">
+                <!-- Letters will be populated by JS -->
+            </div>
+            <p id="feedback"></p>
+        </div>
+        
+        <!-- Questions Section -->
+        <div id="questions-section" class="hidden">
+            <div id="q1" class="question spotlight">
+                <p>Would you be my date after Valentine's day?</p>
+                <img class="gif" src="img\joyjoy.png" alt="Joy Joy Photo"> <!-- Static image, no id for JS -->
+                <button class="yes-btn">Yes!</button>
+                <button class="no-btn">YESSSS</button> <!-- Fixed: Changed from yes-btn to no-btn -->
+            </div>
+            
+            <div id="q2" class="question hidden">
+                <p>Where should we eat? (Pick one)</p>
+                <img class="gif" id="gif-q2" src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjBseHlybHV2NjcwcDUyNTg2NzNva2dxM25kczlyZ3U1Zml6Y2QwZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/XvZ8PJ4DSqzSM/giphy.gif" alt="Romantic Dinner GIF">
+                <select id="eat-place">
+                    <option value="">Choose...</option>
+                    <option value="Cafe Tahimik">Cafe Tahimik (Imus)</option>
+                    <option value="Epic Chicken">Epic Chicken (Imus Nueno)</option>
+                    <option value="7twenty7">7twenty7 (Imus)</option>
+                    <option value="Home">Cooked Dinner and Watch Movie at Home </option>
+                </select>
+            </div>
+            
+            <div id="q3" class="question hidden">
+                <p>Want a studio or photobooth date?</p>
+                <img class="gif" id="gif-q3" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExZWpuYjYzb2Fhd3NwZWNuaTF2NmNqbndnOXVkYXV6cmx1Y3RiYm5tYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/A1oBMukTqFfkoY1HiH/giphy.gif" alt="Photo Date GIF"> 
+                <button class="yes-btn">Yes!</button>
+                <button class="no-btn">No</button>
+            </div>
+            
+            <div id="q4" class="question hidden">
+                <p>How about a massage date?</p>
+                <img class="gif" id="gif-q4" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExbWI5eWZrODViNnhpbWNtMmdvamh5dXhtNDF3aTZ5b2Izc3J6MHdocSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5jCTUWzwtqG2s/giphy.gif"> 
+                <button class="yes-btn">Yes!</button>
+                <button class="no-btn">No</button>
+            </div>
+            
+            <div id="result" class="result hidden"></div>
+        </div>
+    </div>
+
+    <script>
+        // Shuffle function
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        // Entrance logic
+        const entranceSection = document.getElementById('entrance-section');
+        const gameSection = document.getElementById('game-section');
+        const proceedBtn = document.getElementById('proceed-btn');
+
+        // Auto-proceed after 10 seconds or on button click
+        setTimeout(() => {
+            proceedToGame();
+        }, 3000);
+
+        proceedBtn.addEventListener('click', proceedToGame);
+
+        function proceedToGame() {
+            entranceSection.classList.add('hidden');
+            gameSection.classList.remove('hidden');
+        }
+
+        // Game logic (updated for shuffled letters)
+        const blanks = document.querySelectorAll('.blank');
+        const lettersContainer = document.getElementById('letters');
+        const feedback = document.getElementById('feedback');
+        const questionsSection = document.getElementById('questions-section');
+        const correctWord = 'LOVE';
+        let currentIndex = 0;
+
+        // Define and shuffle letters
+        let lettersArray = ['L', 'O', 'V', 'E', 'A', 'G', 'Z', 'F'];
+        lettersArray = shuffleArray(lettersArray);
+
+        // Populate letters in DOM
+        lettersArray.forEach(letter => {
+            const letterDiv = document.createElement('div');
+            letterDiv.className = 'letter';
+            letterDiv.textContent = letter;
+            lettersContainer.appendChild(letterDiv);
+        });
+
+        const letters = document.querySelectorAll('.letter');
+
+        letters.forEach(letter => {
+            letter.addEventListener('click', () => {
+                if (currentIndex < blanks.length && !letter.classList.contains('used')) {
+                    blanks[currentIndex].textContent = letter.textContent;
+                    letter.classList.add('used');
+                    currentIndex++;
+                    
+                    if (currentIndex === blanks.length) {
+                        const guessedWord = Array.from(blanks).map(b => b.textContent).join('');
+                        if (guessedWord === correctWord) {
+                            feedback.textContent = 'GALING MO NAMAN BEBI!.';
+                            setTimeout(() => {
+                                gameSection.classList.add('hidden');
+                                questionsSection.classList.remove('hidden');
+                            }, 2000);
+                        } else {
+                            feedback.textContent = 'Oops, try again!';
+                            currentIndex = 0;
+                            blanks.forEach(b => b.textContent = '');
+                            letters.forEach(l => l.classList.remove('used'));
+                        }
+                    }
+                }
+            });
+        });
+
+        // Questions logic (updated for sequential flow, YES check, and per-question GIFs)
+        const questions = ['q1', 'q2', 'q3', 'q4'];
+        let currentQuestion = 0;
+        let answers = { valentine: null, eat: null, studio: null, massage: null };
+        let allYes = true;
+
+        function showNextQuestion() {
+            if (currentQuestion < questions.length) {
+                const qId = questions[currentQuestion];
+                document.getElementById(qId).classList.remove('hidden');
+                document.getElementById(qId).classList.add('spotlight');
+                // Show the GIF for this question (if it exists)
+                if (document.getElementById(`gif-${qId}`)) {
+                    document.getElementById(`gif-${qId}`).classList.remove('hidden');
+                }
+            } else {
+                // All questions done
+                let message = `<div style="text-align: center; margin-top: 50px;">Thanks for answering, bebi!<br><ul style="display: inline-block; text-align: left;"><li>Valentine: ${answers.valentine}</li><li>Eat: ${answers.eat}</li><li>Studio: ${answers.studio}</li><li>Massage: ${answers.massage}</li></ul>
+<br>As you should — always say yes to me.
+<br>
+<br>NOTE: Please take a screenshot of your answers and send it to me.</div>`;
+                if (allYes && answers.valentine === 'Yes' && answers.studio === 'Yes' && answers.massage === 'Yes') {
+                     document.body.classList.add('celebration');
+                }
+                document.getElementById('result').innerHTML = message;
+                document.getElementById('result').classList.remove('hidden');
+            }
+        }
+
+        // Event listeners for buttons
+        document.querySelectorAll('.yes-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const qId = e.target.closest('.question').id;
+                if (qId === 'q1') answers.valentine = 'Yes';
+                else if (qId === 'q3') answers.studio = 'Yes';
+                else if (qId === 'q4') answers.massage = 'Yes';
+                else allYes = false;
+                // Hide current question and its GIF (if it exists)
+                document.getElementById(qId).classList.remove('spotlight');
+                document.getElementById(qId).classList.add('hidden');
+                if (document.getElementById(`gif-${qId}`)) {
+                    document.getElementById(`gif-${qId}`).classList.add('hidden');
+                }
+                currentQuestion++;
+                showNextQuestion();
+            });
+        });
+
+        document.querySelectorAll('.no-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const qId = e.target.closest('.question').id;
+                if (qId === 'q1') answers.valentine = 'No';
+                else if (qId === 'q3') answers.studio = 'No';
+                else if (qId === 'q4') answers.massage = 'No';
+                allYes = false;
+                // Hide current question and its GIF (if it exists)
+                document.getElementById(qId).classList.remove('spotlight');
+                document.getElementById(qId).classList.add('hidden');
+                if (document.getElementById(`gif-${qId}`)) {
+                    document.getElementById(`gif-${qId}`).classList.add('hidden');
+                }
+                currentQuestion++;
+                showNextQuestion();
+            });
+        });
+
+        document.getElementById('eat-place').addEventListener('change', (e) => {
+            answers.eat = e.target.value;
+            // Hide current question and its GIF (if it exists)
+            document.getElementById('q2').classList.remove('spotlight');
+            document.getElementById('q2').classList.add('hidden');
+            if (document.getElementById('gif-q2')) {
+                document.getElementById('gif-q2').classList.add('hidden');
+            }
+            currentQuestion++;
+            showNextQuestion();
+        });
+
+        // Start with first question
+        showNextQuestion();
+    </script>
+</body>
+</html>
